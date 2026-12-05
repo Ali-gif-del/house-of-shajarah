@@ -1,0 +1,1104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Review your House of Shajarah ready-to-wear order.">
+<title>My Cart | House of Shajarah</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 55%, #FFF8E8 100%);
+    color: #806D4E;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+}
+
+.page {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 0 70px;
+}
+
+.back-button {
+    display: inline-block;
+    color: #A9823F;
+    text-decoration: none;
+    border: 1px solid #D8B45F;
+    background: #FFFFFF;
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: #F4DEA5;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(216,180,95,.2);
+}
+
+.header {
+    text-align: center;
+    padding: 35px 10px 40px;
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    color: #D8B45F;
+}
+
+.header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px,6vw,62px);
+    font-weight: 500;
+    color: #A9823F;
+    margin: 8px 0;
+    letter-spacing: 2px;
+}
+
+.header p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #927746;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 500;
+    color: #A9823F;
+    margin-bottom: 20px;
+}
+
+.cart-section,
+.details-section {
+    border: 1px solid #E9D9B6;
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 30px;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 8px 30px rgba(180,145,75,.07);
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 40px 15px;
+    color: #927746;
+    line-height: 2;
+}
+
+.empty-cart a {
+    color: #A9823F;
+    font-weight: 600;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 95px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #F0E4C8;
+}
+
+.cart-item img {
+    width: 95px;
+    height: 115px;
+    object-fit: cover;
+    border: 1px solid #E6D3A7;
+    border-radius: 4px;
+}
+
+.item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: #A9823F;
+    margin-bottom: 7px;
+}
+
+.ready-label {
+    display: inline-block;
+    color: #A9823F;
+    background: #FFF8E8;
+    border: 1px solid #E6D3A7;
+    padding: 5px 9px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin: 4px 0 9px;
+}
+
+.item-price {
+    font-size: 13px;
+    color: #927746;
+    margin-bottom: 12px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-controls button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #D8B45F;
+    background: #FFF8E8;
+    color: #A9823F;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 16px;
+    transition: .2s;
+}
+
+.quantity-controls button:hover {
+    background: #F4DEA5;
+}
+
+.quantity-controls span {
+    font-size: 13px;
+    color: #806D4E;
+}
+
+.size-selection {
+    margin: 12px 0;
+}
+
+.size-selection label {
+    display: block;
+    color: #A9823F;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.size-selection select {
+    background: #FFFFFF;
+    color: #806D4E;
+    border: 1px solid #D8B45F;
+    border-radius: 4px;
+    padding: 10px;
+    width: 150px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+}
+
+.remove-button {
+    background: transparent;
+    border: none;
+    color: #B77D68;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.remove-button:hover {
+    color: #95523E;
+    text-decoration: underline;
+}
+
+.item-total {
+    color: #A9823F;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.summary {
+    border-top: 1px solid #E6D3A7;
+    padding-top: 22px;
+    margin-top: 15px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: #927746;
+}
+
+.summary-row.total {
+    font-size: 19px;
+    color: #A9823F;
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+.details-section {
+    display: none;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    color: #A9823F;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    background: #FFFDF8;
+    color: #806D4E;
+    border: 1px solid #E6D3A7;
+    border-radius: 4px;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #D8B45F;
+    box-shadow: 0 0 0 3px rgba(216,180,95,.12);
+    background: #FFFFFF;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #B5A78C;
+}
+
+.form-group textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.form-group select option {
+    background: #FFFFFF;
+    color: #806D4E;
+}
+
+.measurement-section {
+    display: none;
+    border: 1px solid #E6D3A7;
+    border-radius: 6px;
+    padding: 22px;
+    margin: 10px 0 25px;
+    background: #FFFDF8;
+}
+
+.measurement-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #A9823F;
+    margin-bottom: 8px;
+}
+
+.measurement-section > p {
+    color: #927746;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.measurement-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.size-guide {
+    margin-top: 25px;
+    border-top: 1px solid #E9D9B6;
+    padding-top: 18px;
+}
+
+.size-guide h4 {
+    color: #A9823F;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.size-guide p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #927746;
+    margin-bottom: 8px;
+}
+
+.pickup-box {
+    display: none;
+    background: #FFF8E8;
+    border: 1px solid #E6D3A7;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 20px;
+    line-height: 1.9;
+}
+
+.pickup-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    color: #A9823F;
+    margin-bottom: 8px;
+}
+
+.pickup-box p {
+    font-size: 12px;
+    color: #927746;
+}
+
+.notice {
+    font-size: 11px;
+    color: #927746;
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+.main-button {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #F4DEA5, #D8B45F);
+    color: #765B2E;
+    border: 1px solid #D8B45F;
+    border-radius: 35px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+    margin-top: 20px;
+}
+
+.main-button:hover {
+    background: linear-gradient(135deg, #F8EBC7, #E5C77F);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(216,180,95,.2);
+}
+
+.main-button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.continue-shopping {
+    display: block;
+    text-align: center;
+    color: #A9823F;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 22px;
+}
+
+.continue-shopping:hover {
+    text-decoration: underline;
+}
+
+.confirmation {
+    display: none;
+    padding: 35px 25px;
+    border: 1px solid #E6D3A7;
+    border-radius: 8px;
+    background: #FFFFFF;
+    box-shadow: 0 8px 30px rgba(180,145,75,.08);
+}
+
+.confirmation-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.confirmation-heading .check {
+    font-size: 40px;
+    color: #C39B4B;
+    margin-bottom: 15px;
+}
+
+.confirmation-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 45px;
+    color: #A9823F;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.confirmation-heading p {
+    color: #927746;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.confirmation-details {
+    border-top: 1px solid #E6D3A7;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.confirmation-details h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: #A9823F;
+    margin: 15px 0 10px;
+}
+
+.confirmation-details p {
+    color: #927746;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.order-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid #F0E4C8;
+    padding: 10px 0;
+    font-size: 12px;
+    color: #927746;
+}
+
+.order-reference {
+    color: #A9823F;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.email-status {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 18px 0;
+    color: #927746;
+    background: #FFF8E8;
+    padding: 12px;
+    border-radius: 5px;
+}
+
+.footer {
+    text-align: center;
+    padding-top: 40px;
+    color: #A9823F;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+@media(max-width:650px) {
+    .page {
+        width: 92%;
+    }
+
+    .cart-section,
+    .details-section {
+        padding: 18px;
+    }
+
+    .cart-item {
+        grid-template-columns: 75px 1fr;
+        gap: 13px;
+    }
+
+    .cart-item img {
+        width: 75px;
+        height: 95px;
+    }
+
+    .item-total {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .form-grid,
+    .measurement-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .confirmation {
+        padding: 25px 16px;
+    }
+
+    .confirmation-heading h2 {
+        font-size: 38px;
+    }
+
+    .order-line {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<a href="shop.html" class="back-button">&#8592; BACK TO SHOP</a>
+
+<header class="header">
+    <span class="script">Your style, beautifully chosen</span>
+    <h1>MY CART</h1>
+    <p>HOUSE OF SHAJARAH · READY TO WEAR</p>
+</header>
+
+<section class="cart-section" id="cartSection">
+    <h2 class="section-title">Your Selection</h2>
+    <div id="cartItems"></div>
+
+    <div class="summary" id="cartSummary" style="display:none;">
+        <div class="summary-row">
+            <span>Total Items</span>
+            <span id="totalItems">0</span>
+        </div>
+        <div class="summary-row total">
+            <span>ORDER TOTAL</span>
+            <span id="grandTotal">₦0</span>
+        </div>
+    </div>
+
+    <button class="main-button" id="continueButton" onclick="showDetails()" style="display:none;">
+        CONTINUE TO ORDER DETAILS
+    </button>
+
+    <a href="shop.html" class="continue-shopping">CONTINUE SHOPPING</a>
+</section>
+
+<section class="details-section" id="detailsSection">
+    <h2 class="section-title">Your Details</h2>
+
+    <form id="orderForm">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="customerName">FULL NAME *</label>
+                <input type="text" id="customerName" required placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="customerPhone">PHONE NUMBER *</label>
+                <input type="tel" id="customerPhone" required placeholder="Enter your phone number">
+            </div>
+
+            <div class="form-group full">
+                <label for="customerEmail">EMAIL ADDRESS (OPTIONAL)</label>
+                <input type="email" id="customerEmail" placeholder="Enter your email">
+            </div>
+
+            <div class="form-group full">
+                <label for="deliveryMethod">HOW WOULD YOU LIKE TO RECEIVE YOUR ORDER? *</label>
+                <select id="deliveryMethod" required>
+                    <option value="">Choose an option</option>
+                    <option value="Delivery">Delivery</option>
+                    <option value="Pickup">Pickup</option>
+                </select>
+            </div>
+
+            <div class="form-group full" id="addressGroup" style="display:none;">
+                <label for="deliveryAddress">DELIVERY ADDRESS *</label>
+                <textarea id="deliveryAddress" placeholder="Enter your full delivery address, area and nearest landmark"></textarea>
+            </div>
+
+            <div class="form-group full" id="landmarkGroup" style="display:none;">
+                <label for="landmark">ADDITIONAL DIRECTIONS</label>
+                <input type="text" id="landmark" placeholder="Nearest landmark or directions">
+            </div>
+
+            <div class="form-group full" id="pickupGroup" style="display:none;">
+                <label for="pickupLocation">CHOOSE A PICKUP LOCATION *</label>
+                <select id="pickupLocation">
+                    <option value="">Select pickup location</option>
+                    <option value="No. 97 BAGARE Street, NAFVALLEY Estate, Phase 2, Asokoro, Abuja">Asokoro — NAFVALLEY Estate, Phase 2</option>
+                    <option value="No. 9 Comer Shop, Behind Karu Ultra Modern Park, Karu Site, Abuja">Karu — Behind Karu Ultra Modern Park</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="measurement-section" id="measurementSection">
+            <h3>Clothing Fit Information</h3>
+            <p>
+                Your selected clothing is READY TO WEAR.
+                Choose the available clothing size for each item above.
+                The measurements below are optional fit information only.
+                They do not mean that the clothing will be custom-sewn.
+            </p>
+
+            <div class="measurement-grid">
+                <div class="form-group">
+                    <label for="height">HEIGHT (OPTIONAL)</label>
+                    <input type="text" id="height" placeholder="e.g. 5 ft 8 in">
+                </div>
+                <div class="form-group">
+                    <label for="shoulder">SHOULDER (OPTIONAL)</label>
+                    <input type="text" id="shoulder" placeholder="e.g. 16 inches">
+                </div>
+                <div class="form-group">
+                    <label for="chestBust">CHEST / BUST (OPTIONAL)</label>
+                    <input type="text" id="chestBust" placeholder="Measurement in inches">
+                </div>
+                <div class="form-group">
+                    <label for="waist">WAIST (OPTIONAL)</label>
+                    <input type="text" id="waist" placeholder="Measurement in inches">
+                </div>
+                <div class="form-group">
+                    <label for="hip">HIP (OPTIONAL)</label>
+                    <input type="text" id="hip" placeholder="Measurement in inches">
+                </div>
+            </div>
+
+            <div class="size-guide">
+                <h4>READY-TO-WEAR SIZE GUIDE</h4>
+                <p><strong>MEN (AGES 20–40)</strong></p>
+                <p>S: Chest 36", Waist 30" · M: Chest 38", Waist 32" · L: Chest 40", Waist 34" · XL: Chest 42", Waist 36" · XXL: Chest 44", Waist 38"</p>
+                <p><strong>WOMEN (AGES 20–40)</strong></p>
+                <p>S: Bust 34", Waist 28", Hip 38" · M: Bust 36", Waist 30", Hip 40" · L: Bust 38", Waist 32", Hip 42" · XL: Bust 40", Waist 34", Hip 44" · XXL: Bust 42", Waist 36", Hip 46"</p>
+                <p><strong>CHILDREN (AGES 5–9)</strong></p>
+                <p>Sizes 5–6 years, 7–8 years and 9 years. Children's fit can vary, so please check the age label and product details when selecting.</p>
+                <p><em>These are approximate size-guide measurements. Actual garment measurements may vary by design.</em></p>
+            </div>
+        </div>
+
+        <div class="form-group full">
+            <label for="customerNote">ADDITIONAL NOTES (OPTIONAL)</label>
+            <textarea id="customerNote" placeholder="Any additional information about your order?"></textarea>
+        </div>
+
+        <div class="summary">
+            <div class="summary-row">
+                <span>Items</span>
+                <span id="checkoutItems">0</span>
+            </div>
+            <div class="summary-row total">
+                <span>ORDER TOTAL</span>
+                <span id="checkoutTotal">₦0</span>
+            </div>
+        </div>
+
+        <p class="notice">Delivery charges, if applicable, will be confirmed with you before the order is finalised.</p>
+
+        <button type="submit" class="main-button" id="submitOrderButton">SUBMIT ORDER</button>
+    </form>
+</section>
+
+<section class="confirmation" id="confirmationSection">
+    <div class="confirmation-heading">
+        <div class="check">&#10003;</div>
+        <h2>Thank You!</h2>
+        <p>Your order has been submitted. Please keep your order reference.</p>
+        <div class="order-reference" id="orderReference"></div>
+    </div>
+
+    <p class="email-status" id="emailStatus" aria-live="polite"></p>
+    <div class="confirmation-details" id="confirmationDetails"></div>
+
+    <a href="shop.html" class="main-button" style="text-decoration:none;text-align:center;">CONTINUE SHOPPING</a>
+</section>
+
+<footer class="footer">HOUSE OF SHAJARAH · BEAUTIFULLY MADE IN NIGERIA</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+const CART_KEY = "shajarahCart";
+
+const EMAIL_SERVICE_ID = "house_shajarah112";
+const EMAIL_TEMPLATE_ID = "template_b8kspxb";
+const EMAIL_PUBLIC_KEY = "va-2g0NdczbPXmqi8";
+const ORDER_EMAIL = "aa79aa05@gmail.com";
+
+let cart = [];
+
+if (window.emailjs) {
+    emailjs.init({ publicKey: EMAIL_PUBLIC_KEY });
+}
+
+function loadCart() {
+    try {
+        cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+        if (!Array.isArray(cart)) cart = [];
+    } catch (error) {
+        cart = [];
+    }
+}
+
+function saveCart() {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function formatPrice(price) {
+    return "₦" + Number(price).toLocaleString("en-NG");
+}
+
+function getTotal() {
+    return cart.reduce((total, item) => total + Number(item.price) * Number(item.quantity || 1), 0);
+}
+
+function getItemCount() {
+    return cart.reduce((total, item) => total + Number(item.quantity || 1), 0);
+}
+
+function getCategory(item) {
+    const id = String(item.id || "");
+    if (id.startsWith("men-")) return "men";
+    if (id.startsWith("women-")) return "women";
+    if (id.startsWith("children-")) return "children";
+    if (id.startsWith("accessories-")) return "accessories";
+    return "unknown";
+}
+
+function getSizeOptions(category) {
+    if (category === "men" || category === "women") {
+        return [["S","Small (S)"],["M","Medium (M)"],["L","Large (L)"],["XL","Extra Large (XL)"],["XXL","XXL"]];
+    }
+    if (category === "children") {
+        return [["5-6 years","5–6 years"],["7-8 years","7–8 years"],["9 years","9 years"]];
+    }
+    return [];
+}
+
+function hasClothing() {
+    return cart.some(item => ["men","women","children"].includes(getCategory(item)));
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    }[character]));
+}
+
+function renderCart() {
+    const cartItems = document.getElementById("cartItems");
+    const cartSummary = document.getElementById("cartSummary");
+    const continueButton = document.getElementById("continueButton");
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = `
+            <div class="empty-cart">
+                <h3>Your cart is currently empty.</h3>
+                <p>Discover something beautiful from our collections.</p>
+                <a href="shop.html">Explore the collection</a>
+            </div>`;
+        cartSummary.style.display = "none";
+        continueButton.style.display = "none";
+        document.getElementById("detailsSection").style.display = "none";
+        return;
+    }
+
+    cartSummary.style.display = "block";
+    continueButton.style.display = "block";
+
+    cartItems.innerHTML = cart.map((item,index) => {
+        const category = getCategory(item);
+        const options = getSizeOptions(category);
+
+        const sizeHTML = options.length ? `
+            <div class="size-selection">
+                <label for="size-${index}">SELECT SIZE *</label>
+                <select id="size-${index}" onchange="changeSize(${index},this.value)">
+                    <option value="">Choose size</option>
+                    ${options.map(option => `<option value="${option[0]}" ${item.size === option[0] ? "selected" : ""}>${option[1]}</option>`).join("")}
+                </select>
+            </div>` : "";
+
+        return `
+            <div class="cart-item">
+                <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">
+                <div>
+                    <h3 class="item-name">${escapeHTML(item.name)}</h3>
+                    <span class="ready-label">${options.length ? "READY TO WEAR" : "ACCESSORY"}</span>
+                    <p class="item-price">${formatPrice(item.price)} each</p>
+                    ${sizeHTML}
+                    <div class="quantity-controls">
+                        <button type="button" onclick="changeQuantity(${index},-1)">−</button>
+                        <span>${Number(item.quantity || 1)}</span>
+                        <button type="button" onclick="changeQuantity(${index},1)">+</button>
+                    </div>
+                    <button type="button" class="remove-button" onclick="removeItem(${index})">REMOVE ITEM</button>
+                </div>
+                <div class="item-total">${formatPrice(Number(item.price) * Number(item.quantity || 1))}</div>
+            </div>`;
+    }).join("");
+
+    document.getElementById("totalItems").textContent = getItemCount();
+    document.getElementById("grandTotal").textContent = formatPrice(getTotal());
+    document.getElementById("checkoutItems").textContent = getItemCount();
+    document.getElementById("checkoutTotal").textContent = formatPrice(getTotal());
+    document.getElementById("measurementSection").style.display = hasClothing() ? "block" : "none";
+}
+
+function changeSize(index,size) {
+    if (!cart[index]) return;
+    cart[index].size = size;
+    saveCart();
+}
+
+function changeQuantity(index,change) {
+    if (!cart[index]) return;
+    cart[index].quantity = Number(cart[index].quantity || 1) + change;
+    if (cart[index].quantity <= 0) cart.splice(index,1);
+    saveCart();
+    renderCart();
+}
+
+function removeItem(index) {
+    cart.splice(index,1);
+    saveCart();
+    renderCart();
+}
+
+function showDetails() {
+    if (!cart.length) {
+        alert("Your cart is empty. Please add a product first.");
+        return;
+    }
+
+    const missingSize = cart.some(item =>
+        ["men","women","children"].includes(getCategory(item)) && !item.size
+    );
+
+    if (missingSize) {
+        alert("Please select a size for every clothing item in your cart.");
+        return;
+    }
+
+    document.getElementById("detailsSection").style.display = "block";
+    document.getElementById("detailsSection").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("deliveryMethod").addEventListener("change",function() {
+    const isDelivery = this.value === "Delivery";
+    const isPickup = this.value === "Pickup";
+
+    document.getElementById("addressGroup").style.display = isDelivery ? "block" : "none";
+    document.getElementById("landmarkGroup").style.display = isDelivery ? "block" : "none";
+    document.getElementById("pickupGroup").style.display = isPickup ? "block" : "none";
+
+    document.getElementById("deliveryAddress").required = isDelivery;
+    document.getElementById("pickupLocation").required = isPickup;
+});
+
+function buildEmailOrderItems() {
+    return cart.map((item,index) => {
+        const quantity = Number(item.quantity || 1);
+        const subtotal = Number(item.price) * quantity;
+        const size = item.size ? `Size: ${item.size}` : "Size: Not specified";
+
+        return `${index + 1}. ${item.name}
+   ${size} | Qty: ${quantity}
+   Price: ${formatPrice(subtotal)}`;
+    }).join("\n\n");
+}
+
+document.getElementById("orderForm").addEventListener("submit",async function(event) {
+    event.preventDefault();
+
+    if (!cart.length) {
+        alert("Your cart is empty.");
+        return;
+    }
+
+    const missingSize = cart.some(item =>
+        ["men","women","children"].includes(getCategory(item)) && !item.size
+    );
+
+    if (missingSize) {
+        alert("Please select a size for every clothing item.");
+        return;
+    }
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const email = document.getElementById("customerEmail").value.trim();
+    const method = document.getElementById("deliveryMethod").value;
+    const address = document.getElementById("deliveryAddress").value.trim();
+    const landmark = document.getElementById("landmark").value.trim();
+    const pickup = document.getElementById("pickupLocation").value;
+
+    if (!name || !phone || !method) {
+        alert("Please complete all required fields.");
+        return;
+    }
+
+    if (method === "Delivery" && !address) {
+        alert("Please enter your delivery address.");
+        return;
+    }
+
+    if (method === "Pickup" && !pickup) {
+        alert("Please choose a pickup location.");
+        return;
+    }
+
+    const submitButton = document.getElementById("submitOrderButton");
+    submitButton.disabled = true;
+    submitButton.textContent = "SUBMITTING ORDER...";
+
+    const reference = "SHJ-" + Date.now().toString().slice(-8);
+    const orderDate = new Date().toLocaleString("en-NG");
+
+    const measurements = {
+        height:document.getElementById("height").value.trim(),
+        shoulder:document.getElementById("shoulder").value.trim(),
+        chestBust:document.getElementById("chestBust").value.trim(),
+        waist:document.getElementById("waist").value.trim(),
+        hip:document.getElementById("hip").value.trim()
+    };
+
+    const note = document.getElementById("customerNote").value.trim();
+    const orderTotal = getTotal();
+    const totalQuantity = getItemCount();
+    const orderItemsText = buildEmailOrderItems();
+
+    const orderData = {
+        order_reference:reference,
+        order_date:orderDate,
+        customer_name:name,
+        customer_phone:phone,
+        customer_email:email || "Not provided",
+        order_items:orderItemsText,
+        total_quantity:totalQuantity,
+        order_total:formatPrice(orderTotal),
+        delivery_method:method,
+        delivery_address:method === "Delivery" ? address : pickup,
+        landmark:method === "Delivery" ? landmark : "Not applicable",
+        height:measurements.height || "Not provided",
+        shoulder:measurements.shoulder || "Not provided",
+        chest_bust:measurements.chestBust || "Not provided",
+        waist:measurements.waist || "Not provided",
+        hip:measurements.hip || "Not provided",
+        customer_notes:note || "No additional notes",
+        to_email:ORDER_EMAIL
+    };
+
+    try {
+        localStorage.setItem("shajarahLastOrder",JSON.stringify(orderData));
+    } catch(error) {
+        console.warn("Could not save the order backup:",error);
+    }
+
+    let emailSent = false;
+
+    try {
+        if (!window.emailjs) throw new Error("Email service did not load.");
+
+        await emailjs.send(EMAIL_SERVICE_ID,EMAIL_TEMPLATE_ID,orderData);
+        emailSent = true;
+    } catch(error) {
+        console.error("EmailJS error:",error);
+    }
+
+    let detailsHTML = `
+        <h3>Customer Information</h3>
+        <p>
+            <strong>Name:</strong> ${escapeHTML(name)}<br>
+            <strong>Phone:</strong> ${escapeHTML(phone)}<br>
+            <strong>Email:</strong> ${escapeHTML(email || "Not provided")}
+        </p>
+        <h3>Order Items</h3>`;
+
+    cart.forEach(item => {
+        detailsHTML += `
+            <div class="order-line">
+                <span>${escapeHTML(item.name)}${item.size ? " — Size: " + escapeHTML(item.size) : ""} × ${Number(item.quantity || 1)}</span>
+                <span>${formatPrice(Number(item.price) * Number(item.quantity || 1))}</span>
+            </div>`;
+    });
+
+    detailsHTML += `
+        <div class="summary-row total">
+            <span>ORDER TOTAL</span>
+            <span>${formatPrice(orderTotal)}</span>
+        </div>
+        <h3>Delivery / Pickup</h3>
+        <p><strong>Method:</strong> ${escapeHTML(method)}</p>`;
+
+    if (method === "Delivery") {
+        detailsHTML += `
+            <p><strong>Address:</strong> ${escapeHTML(address)}<br>
+            <strong>Directions:</strong> ${escapeHTML(landmark || "Not provided")}</p>`;
+    } else {
+        detailsHTML += `<p><strong>Pickup location:</strong> ${escapeHTML(pickup)}</p>`;
+    }
+
+    const hasMeasurements = Object.values(measurements).some(value => value !== "");
+
+    if (hasClothing() && hasMeasurements) {
+        detailsHTML += `
+            <h3>Optional Fit Information</h3>
+            <p>
+                <strong>Height:</strong> ${escapeHTML(measurements.height || "Not provided")}<br>
+                <strong>Shoulder:</strong> ${escapeHTML(measurements.shoulder || "Not provided")}<br>
+                <strong>Chest/Bust:</strong> ${escapeHTML(measurements.chestBust || "Not provided")}<br>
+                <strong>Waist:</strong> ${escapeHTML(measurements.waist || "Not provided")}<br>
+                <strong>Hip:</strong> ${escapeHTML(measurements.hip || "Not provided")}
+            </p>
+            <p class="notice">These are optional fit details for ready-to-wear products.</p>`;
+    }
+
+    if (note) {
+        detailsHTML += `<h3>Additional Notes</h3><p>${escapeHTML(note)}</p>`;
+    }
+
+    document.getElementById("orderReference").textContent = "Order reference: " + reference;
+    document.getElementById("confirmationDetails").innerHTML = detailsHTML;
+
+    document.getElementById("emailStatus").textContent = emailSent
+        ? "Your order notification has been emailed to House of Shajarah."
+        : "Your order is saved in this browser, but the email notification could not be sent. Please contact the store directly to confirm your order.";
+
+    document.getElementById("cartSection").style.display = "none";
+    document.getElementById("detailsSection").style.display = "none";
+    document.getElementById("confirmationSection").style.display = "block";
+
+    localStorage.removeItem(CART_KEY);
+    cart = [];
+
+    document.getElementById("confirmationSection").scrollIntoView({behavior:"smooth"});
+});
+
+loadCart();
+renderCart();
+</script>
+</body>
+</html>

@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Your House of Shajarah order confirmation.">
+<title>Order Confirmation | House of Shajarah</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #FFFFFF 0%, #FFF8E8 55%, #F4DEA5 100%);
+    color: #806D4E;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+}
+
+.page {
+    width: 90%;
+    max-width: 850px;
+    margin: auto;
+    padding: 35px 0 60px;
+}
+
+.back-button {
+    display: inline-block;
+    color: #A9823F;
+    text-decoration: none;
+    border: 1px solid rgba(216,180,95,.65);
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: #D8B45F;
+    color: #765B2E;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 15px 40px;
+}
+
+.check-circle {
+    width: 75px;
+    height: 75px;
+    border: 1px solid #D8B45F;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #B28B43;
+    font-size: 35px;
+    margin: 0 auto 25px;
+    background: #FFFFFF;
+    box-shadow: 0 5px 20px rgba(216,180,95,.15);
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    color: #B28B43;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 7vw, 58px);
+    color: #A9823F;
+    font-weight: 500;
+    margin: 10px 0;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 12px;
+    color: #806D4E;
+    line-height: 2;
+}
+
+.reference {
+    display: inline-block;
+    border: 1px solid rgba(216,180,95,.7);
+    background: rgba(255,255,255,.8);
+    padding: 13px 22px;
+    color: #A9823F;
+    font-size: 12px;
+    margin-top: 23px;
+    letter-spacing: 1px;
+}
+
+.card {
+    border: 1px solid rgba(216,180,95,.45);
+    background: rgba(255,255,255,.9);
+    padding: 28px;
+    margin-bottom: 22px;
+    border-radius: 5px;
+    box-shadow: 0 8px 25px rgba(166,130,63,.07);
+}
+
+.card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    font-weight: 500;
+    color: #A9823F;
+    margin-bottom: 20px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(216,180,95,.25);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.detail-row span:first-child {
+    color: #927746;
+}
+
+.detail-row span:last-child {
+    color: #806D4E;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.product {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(216,180,95,.3);
+}
+
+.product img {
+    width: 75px;
+    height: 90px;
+    object-fit: cover;
+    border: 1px solid rgba(216,180,95,.4);
+    background: #FFF8E8;
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    color: #A9823F;
+    font-weight: 500;
+}
+
+.product-info p {
+    font-size: 11px;
+    color: #806D4E;
+    line-height: 1.9;
+}
+
+.product-price {
+    color: #A9823F;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 22px;
+    font-size: 17px;
+    color: #A9823F;
+    font-weight: 600;
+}
+
+.status {
+    display: inline-block;
+    border: 1px solid #D8B45F;
+    color: #927746;
+    background: #FFF8E8;
+    padding: 8px 14px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.note {
+    color: #806D4E;
+    font-size: 11px;
+    line-height: 1.9;
+    margin-top: 15px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.button {
+    display: block;
+    text-align: center;
+    padding: 16px 12px;
+    border-radius: 35px;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gold-button {
+    background: linear-gradient(135deg, #F4DEA5, #D8B45F);
+    color: #765B2E;
+    border: 1px solid #D8B45F;
+}
+
+.outline-button {
+    color: #A9823F;
+    border: 1px solid #D8B45F;
+    background: rgba(255,255,255,.8);
+}
+
+.gold-button:hover {
+    background: #D8B45F;
+    transform: translateY(-2px);
+}
+
+.outline-button:hover {
+    background: #FFF8E8;
+}
+
+.footer {
+    text-align: center;
+    color: #A9823F;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding-top: 45px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 35px 15px;
+    color: #806D4E;
+    line-height: 2;
+}
+
+.empty-state a {
+    color: #A9823F;
+}
+
+@media(max-width: 600px) {
+    .card {
+        padding: 20px;
+    }
+
+    .actions {
+        grid-template-columns: 1fr;
+    }
+
+    .product {
+        gap: 10px;
+    }
+
+    .product img {
+        width: 65px;
+        height: 80px;
+    }
+
+    .product-info h3 {
+        font-size: 18px;
+    }
+
+    .detail-row {
+        font-size: 11px;
+    }
+}
+
+@media print {
+    body {
+        background: #FFFFFF;
+    }
+
+    .back-button,
+    .actions {
+        display: none;
+    }
+
+    .card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<a href="shop.html" class="back-button">← BACK TO SHOP</a>
+
+<section class="hero">
+
+    <div class="check-circle">✓</div>
+
+    <span class="script">Thank you for choosing us</span>
+
+    <h1>ORDER RECEIVED</h1>
+
+    <p>
+        Your order details have been received on this page.<br>
+        Thank you for shopping with House of Shajarah.
+    </p>
+
+    <div class="reference" id="reference">
+        ORDER REFERENCE: Loading...
+    </div>
+
+</section>
+
+<div id="confirmationContent">
+
+    <div class="card">
+        <h2>Order Summary</h2>
+        <div id="products"></div>
+
+        <div class="total-row">
+            <span>ORDER TOTAL</span>
+            <span id="total">₦0</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Customer Information</h2>
+        <div id="customerDetails"></div>
+    </div>
+
+    <div class="card">
+        <h2>Delivery / Pickup</h2>
+        <div id="deliveryDetails"></div>
+    </div>
+
+    <div class="card" id="measurementsCard" style="display:none;">
+        <h2>Fit Information</h2>
+        <div id="measurements"></div>
+        <p class="note">
+            These are optional fit details for ready-to-wear clothing.
+            They are not a custom tailoring request.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Order Status</h2>
+        <span class="status">ORDER RECEIVED</span>
+        <p class="note">
+            Your order is awaiting confirmation from House of Shajarah.
+            The business will contact you using the details provided.
+        </p>
+    </div>
+
+</div>
+
+<div class="actions" id="actionButtons">
+    <a href="shop.html" class="button gold-button">
+        CONTINUE SHOPPING
+    </a>
+
+    <button class="button outline-button" onclick="window.print()">
+        PRINT ORDER
+    </button>
+</div>
+
+<div class="empty-state" id="emptyState" style="display:none;">
+    <h2>No order information found.</h2>
+    <p>Please return to the shop and complete your order.</p>
+    <a href="shop.html">Return to shop</a>
+</div>
+
+<footer class="footer">
+    HOUSE OF SHAJARAH · BEAUTIFULLY MADE IN NIGERIA
+</footer>
+
+</div>
+
+<script>
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[character];
+    });
+}
+
+function formatPrice(price) {
+    return "₦" + Number(price || 0).toLocaleString("en-NG");
+}
+
+function showOrder() {
+
+    let order;
+
+    try {
+        order = JSON.parse(localStorage.getItem("shajarahLastOrder"));
+    } catch (error) {
+        order = null;
+    }
+
+    if (!order) {
+        document.getElementById("confirmationContent").style.display = "none";
+        document.getElementById("actionButtons").style.display = "none";
+        document.getElementById("emptyState").style.display = "block";
+        document.getElementById("reference").textContent = "NO ORDER FOUND";
+        return;
+    }
+
+    document.getElementById("reference").textContent =
+        "ORDER REFERENCE: " + escapeHTML(order.reference || "SHJ-ORDER");
+
+    const items = order.items || [];
+
+    document.getElementById("products").innerHTML = items.map(function(item) {
+        return `
+            <div class="product">
+                <img src="${escapeHTML(item.image || "")}"
+                    alt="${escapeHTML(item.name || "Product")}">
+
+                <div class="product-info">
+                    <h3>${escapeHTML(item.name || "Product")}</h3>
+                    <p>
+                        ${item.size ? "Size: " + escapeHTML(item.size) + "<br>" : ""}
+                        Quantity: ${Number(item.quantity || 1)}
+                    </p>
+                    <p>READY TO WEAR</p>
+                </div>
+
+                <div class="product-price">
+                    ${formatPrice(Number(item.price || 0) * Number(item.quantity || 1))}
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    document.getElementById("total").textContent =
+        formatPrice(order.total);
+
+    const customer = order.customer || {};
+
+    document.getElementById("customerDetails").innerHTML = `
+        <div class="detail-row">
+            <span>Full Name</span>
+            <span>${escapeHTML(customer.name || "")}</span>
+        </div>
+        <div class="detail-row">
+            <span>Phone</span>
+            <span>${escapeHTML(customer.phone || "")}</span>
+        </div>
+        <div class="detail-row">
+            <span>Email</span>
+            <span>${escapeHTML(customer.email || "Not provided")}</span>
+        </div>
+    `;
+
+    document.getElementById("deliveryDetails").innerHTML = `
+        <div class="detail-row">
+            <span>Method</span>
+            <span>${escapeHTML(customer.method || "")}</span>
+        </div>
+        <div class="detail-row">
+            <span>Address / Pickup</span>
+            <span>${escapeHTML(customer.address || "Not provided")}</span>
+        </div>
+        <div class="detail-row">
+            <span>Directions</span>
+            <span>${escapeHTML(customer.landmark || "Not provided")}</span>
+        </div>
+    `;
+
+    const measurements = order.measurements || {};
+
+    const measurementEntries = [
+        ["Height", measurements.height],
+        ["Shoulder", measurements.shoulder],
+        ["Chest / Bust", measurements.chestBust],
+        ["Waist", measurements.waist],
+        ["Hip", measurements.hip]
+    ].filter(function(entry) {
+        return entry[1];
+    });
+
+    if (measurementEntries.length > 0) {
+        document.getElementById("measurementsCard").style.display = "block";
+
+        document.getElementById("measurements").innerHTML =
+            measurementEntries.map(function(entry) {
+                return `
+                    <div class="detail-row">
+                        <span>${entry[0]}</span>
+                        <span>${escapeHTML(entry[1])}</span>
+                    </div>
+                `;
+            }).join("");
+    }
+}
+
+showOrder();
+</script>
+
+</body>
+</html>

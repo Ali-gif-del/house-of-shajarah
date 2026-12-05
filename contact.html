@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contact House of Shajarah for fashion enquiries, orders and bespoke clothing in Abuja, Nigeria.">
+<title>Contact Us | House of Shajarah</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #FFFFFF, #FFF8E8, #F4DEA5);
+    color: #806D4E;
+    min-height: 100vh;
+}
+
+.page {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 0 70px;
+}
+
+.back-button {
+    display: inline-block;
+    text-decoration: none;
+    color: #A9823F;
+    border: 1px solid rgba(216,180,95,.7);
+    padding: 11px 21px;
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: #D8B45F;
+    color: #FFFFFF;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 15px 65px;
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    color: #B28B43;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 76px);
+    font-weight: 500;
+    color: #A9823F;
+    letter-spacing: 2px;
+    margin: 8px 0 15px;
+}
+
+.hero p {
+    max-width: 570px;
+    margin: auto;
+    font-size: 12px;
+    line-height: 2.2;
+    color: #806D4E;
+}
+
+.gold-line {
+    width: 75px;
+    height: 1px;
+    background: #D8B45F;
+    margin: 22px auto;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.contact-info,
+.contact-form {
+    background: rgba(255,255,255,.88);
+    border: 1px solid rgba(216,180,95,.45);
+    padding: 35px;
+    box-shadow: 0 10px 35px rgba(166,130,63,.07);
+}
+
+.section-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 31px;
+    color: #B28B43;
+}
+
+.contact-info h2,
+.contact-form h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    color: #A9823F;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.intro {
+    font-size: 11px;
+    line-height: 2;
+    margin-bottom: 28px;
+}
+
+.contact-item {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(216,180,95,.3);
+}
+
+.contact-item:last-child {
+    border-bottom: none;
+}
+
+.contact-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-weight: 600;
+    color: #A9823F;
+    margin-bottom: 7px;
+}
+
+.contact-item p {
+    font-size: 11px;
+    line-height: 1.9;
+    color: #806D4E;
+}
+
+.contact-item a {
+    display: inline-block;
+    color: #A9823F;
+    text-decoration: none;
+    font-size: 11px;
+    margin-top: 8px;
+    border-bottom: 1px solid #D8B45F;
+    padding-bottom: 3px;
+}
+
+.contact-item a:hover {
+    color: #765B2E;
+}
+
+.social-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: #A9823F;
+    text-decoration: none;
+    font-size: 11px;
+    border-bottom: 1px solid #D8B45F;
+    padding-bottom: 4px;
+}
+
+.contact-form > p {
+    font-size: 11px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #927746;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid rgba(216,180,95,.55);
+    background: #FFFEFA;
+    color: #806D4E;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    outline: none;
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #B28B43;
+    box-shadow: 0 0 0 3px rgba(216,180,95,.12);
+}
+
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #B5A68D;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #D8B45F;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #F4DEA5, #D8B45F);
+    color: #765B2E;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-button:hover {
+    background: #D8B45F;
+    transform: translateY(-2px);
+}
+
+.bottom-note {
+    text-align: center;
+    padding: 65px 15px 10px;
+}
+
+.bottom-note h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    color: #A9823F;
+    font-weight: 500;
+}
+
+.bottom-note p {
+    font-size: 11px;
+    line-height: 2;
+    margin-top: 12px;
+}
+
+.footer {
+    text-align: center;
+    padding-top: 55px;
+    color: #A9823F;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 800px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 55px 10px 45px;
+    }
+}
+
+@media(max-width: 500px) {
+    .contact-info,
+    .contact-form {
+        padding: 24px 19px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<a href="index.html" class="back-button">← BACK</a>
+
+<section class="hero">
+    <span class="script">We would love to hear from you</span>
+    <h1>CONTACT US</h1>
+    <div class="gold-line"></div>
+
+    <p>
+        Whether you have a question about our collections,
+        need assistance with an order, or wish to discuss a
+        bespoke creation, we are here to help.
+    </p>
+</section>
+
+<section class="contact-layout">
+
+    <div class="contact-info">
+
+        <span class="section-script">Get in touch</span>
+        <h2>Let's Connect</h2>
+
+        <p class="intro">
+            Every great experience begins with a conversation.
+            Reach out to House of Shajarah and let us help you
+            find something beautifully suited to you.
+        </p>
+
+        <div class="contact-item">
+            <h3>WhatsApp</h3>
+            <p>
+                Have a question about an outfit or order?
+                Send us a message.
+            </p>
+            <a href="#" id="whatsappLink">MESSAGE US</a>
+        </div>
+
+        <div class="contact-item">
+            <h3>Instagram</h3>
+            <p>
+                Explore our latest collections, styles
+                and fashion updates.
+            </p>
+            <a
+                href="https://www.instagram.com/house_of_shajarah_hos/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link">
+                @HOUSE_OF_SHAJARAH_HOS
+            </a>
+        </div>
+
+        <div class="contact-item">
+            <h3>Location</h3>
+            <p>
+                Abuja, Nigeria<br>
+                Enquiries welcome from across Nigeria.
+            </p>
+        </div>
+
+        <div class="contact-item">
+            <h3>Our Services</h3>
+            <p>
+                Men's Fashion<br>
+                Women's Fashion<br>
+                Children's Fashion<br>
+                Bags & Accessories<br>
+                Bespoke Clothing
+            </p>
+        </div>
+
+    </div>
+
+    <div class="contact-form">
+
+        <span class="section-script">Send us a message</span>
+        <h2>How Can We Help?</h2>
+
+        <p>
+            Complete the form below and continue to WhatsApp
+            to send your enquiry to our team.
+        </p>
+
+        <form id="contactForm">
+
+            <div class="form-group">
+                <label for="name">YOUR NAME</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">PHONE NUMBER</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Your phone number"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">EMAIL ADDRESS</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Your email address">
+            </div>
+
+            <div class="form-group">
+                <label for="subject">WHAT IS YOUR ENQUIRY ABOUT?</label>
+                <select id="subject" required>
+                    <option value="">Choose an enquiry</option>
+                    <option>Men's Collection</option>
+                    <option>Women's Collection</option>
+                    <option>Children's Collection</option>
+                    <option>Bags & Accessories</option>
+                    <option>Bespoke Tailoring</option>
+                    <option>Existing Order</option>
+                    <option>Other Enquiry</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">YOUR MESSAGE</label>
+                <textarea
+                    id="message"
+                    placeholder="How can we assist you?"
+                    required></textarea>
+            </div>
+
+            <button type="submit" class="submit-button">
+                CONTINUE TO WHATSAPP
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="bottom-note">
+    <span class="section-script">House of Shajarah</span>
+    <h2>Elegance in Every Detail</h2>
+    <div class="gold-line"></div>
+    <p>
+        Thoughtfully selected styles. Beautifully made.
+        Designed to make every moment feel special.
+    </p>
+</section>
+
+<footer class="footer">
+    HOUSE OF SHAJARAH · BEAUTIFULLY MADE IN NIGERIA
+</footer>
+
+</div>
+
+<script>
+const whatsappNumber = ""; 
+// Add the official WhatsApp number here, including country code.
+// Example format: 2348012345678 (digits only).
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!whatsappNumber) {
+        alert("WhatsApp contact is not yet configured. Please contact the website owner.");
+        return;
+    }
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value.trim();
+
+    const text =
+`HOUSE OF SHAJARAH — CUSTOMER ENQUIRY
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email || "Not provided"}
+Enquiry: ${subject}
+
+Message:
+${message}`;
+
+    const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text);
+
+    window.open(url, "_blank");
+});
+
+document.getElementById("whatsappLink").addEventListener("click", function(event) {
+    event.preventDefault();
+
+    if (!whatsappNumber) {
+        alert("WhatsApp contact is not yet configured. Please contact the website owner.");
+        return;
+    }
+
+    window.open("https://wa.me/" + whatsappNumber, "_blank");
+});
+</script>
+
+</body>
+</html>

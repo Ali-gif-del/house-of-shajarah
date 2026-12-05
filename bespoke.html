@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Experience bespoke tailoring at House of Shajarah. Beautifully made custom clothing for men and women in Abuja.">
+
+<title>Bespoke Tailoring | House of Shajarah</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --white: #FFFFFF;
+    --cream: #FFF8E8;
+    --pale-gold: #F4DEA5;
+    --gold: #D8B45F;
+    --gold-dark: #A9823F;
+    --text: #806D4E;
+    --serif: 'Cormorant Garamond', serif;
+    --script: 'Great Vibes', cursive;
+    --body: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--white);
+    color: var(--text);
+    font-family: var(--body);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+.back-button {
+    position: absolute;
+    top: 25px;
+    left: 6%;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 23px;
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    background: rgba(255,255,255,.9);
+    color: var(--gold-dark);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: var(--gold);
+    color: white;
+}
+
+.hero {
+    min-height: 520px;
+    padding: 110px 7% 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background:
+        radial-gradient(ellipse at center, #FFFFFF 0%, #FFF8E8 65%, #F4DEA5 150%);
+    border-bottom: 1px solid rgba(216,180,95,.3);
+    overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+    content: "✧";
+    position: absolute;
+    color: rgba(216,180,95,.35);
+    font-size: 100px;
+}
+
+.hero::before {
+    top: 75px;
+    left: 9%;
+}
+
+.hero::after {
+    bottom: 40px;
+    right: 10%;
+}
+
+.hero-content {
+    max-width: 800px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold-dark);
+    font-weight: 600;
+}
+
+.hero h1 {
+    margin: 24px 0 5px;
+    font-family: var(--serif);
+    font-size: clamp(58px, 9vw, 100px);
+    font-weight: 400;
+    line-height: .95;
+    color: var(--gold-dark);
+}
+
+.hero-script {
+    font-family: var(--script);
+    font-size: clamp(38px, 5vw, 55px);
+    color: var(--gold);
+}
+
+.hero-description {
+    max-width: 580px;
+    margin: 25px auto 0;
+    font-size: 11px;
+    line-height: 2.2;
+    color: var(--text);
+}
+
+.hero-line {
+    width: 75px;
+    height: 1px;
+    margin: 25px auto;
+    background: var(--gold);
+}
+
+/* INTRODUCTION */
+
+.introduction {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.section-label {
+    color: var(--gold-dark);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.introduction h2,
+.form-heading h2 {
+    margin: 18px 0;
+    font-family: var(--serif);
+    font-size: clamp(38px, 5vw, 57px);
+    font-weight: 400;
+    color: var(--gold-dark);
+}
+
+.introduction p:last-child {
+    max-width: 700px;
+    margin: auto;
+    font-size: 11px;
+    line-height: 2.3;
+}
+
+/* PROCESS */
+
+.process {
+    padding: 75px 8%;
+    background: var(--cream);
+}
+
+.process-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.process-heading h2 {
+    margin-top: 15px;
+    font-family: var(--serif);
+    font-size: 45px;
+    font-weight: 400;
+    color: var(--gold-dark);
+}
+
+.process-grid {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.process-card {
+    padding: 35px 25px;
+    text-align: center;
+    background: white;
+    border: 1px solid rgba(216,180,95,.35);
+}
+
+.process-number {
+    font-family: var(--serif);
+    font-size: 38px;
+    color: var(--gold);
+}
+
+.process-card h3 {
+    margin: 12px 0;
+    font-family: var(--serif);
+    font-size: 25px;
+    color: var(--gold-dark);
+}
+
+.process-card p {
+    font-size: 10px;
+    line-height: 2;
+}
+
+/* BESPOKE FORM */
+
+.form-section {
+    padding: 100px 7%;
+    background: white;
+}
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.form-heading p:last-child {
+    max-width: 620px;
+    margin: auto;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.bespoke-form {
+    max-width: 900px;
+    margin: auto;
+    padding: 50px;
+    border: 1px solid rgba(216,180,95,.45);
+    background: linear-gradient(145deg, #FFFFFF, #FFFDF7);
+    box-shadow: 0 15px 45px rgba(190,155,83,.09);
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--gold-dark);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #E9DAB7;
+    border-radius: 2px;
+    outline: none;
+    background: #FFFEFA;
+    color: var(--text);
+    font-size: 11px;
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(216,180,95,.10);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #B5A27F;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.measurement-heading {
+    margin: 42px 0 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--pale-gold);
+    font-family: var(--serif);
+    font-size: 31px;
+    font-weight: 400;
+    color: var(--gold-dark);
+}
+
+.measurement-note {
+    margin: -12px 0 25px;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.upload-box {
+    padding: 25px;
+    border: 1px dashed var(--gold);
+    background: var(--cream);
+}
+
+.upload-box input {
+    border: none;
+    background: transparent;
+    padding: 10px 0;
+}
+
+.upload-box p {
+    margin-bottom: 12px;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 19px;
+    margin-top: 15px;
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    background: linear-gradient(110deg, #FFF1C9, #EBD59B, #D8B45F);
+    color: #80602C;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.submit-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(216,180,95,.25);
+}
+
+.form-note {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 60px 20px 25px;
+    text-align: center;
+    background: var(--cream);
+    border-top: 1px solid rgba(216,180,95,.3);
+}
+
+.footer-logo {
+    font-family: var(--serif);
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: var(--gold-dark);
+}
+
+footer p {
+    margin-top: 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+footer .copyright {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(216,180,95,.25);
+    color: #A9946C;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+    .hero {
+        min-height: 470px;
+        padding: 110px 7% 65px;
+    }
+
+    .hero::before {
+        left: 2%;
+        font-size: 60px;
+    }
+
+    .hero::after {
+        right: 3%;
+        font-size: 60px;
+    }
+
+    .introduction {
+        padding: 70px 7%;
+    }
+
+    .process {
+        padding: 65px 6%;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .form-section {
+        padding: 70px 5%;
+    }
+
+    .bespoke-form {
+        padding: 28px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .back-button {
+        top: 15px;
+        left: 5%;
+        padding: 10px 16px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back-button">← BACK</a>
+
+<!-- HERO -->
+
+<header class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">THE HOUSE OF SHAJARAH EXPERIENCE</p>
+
+        <h1>Bespoke</h1>
+
+        <p class="hero-script">Made just for you</p>
+
+        <div class="hero-line"></div>
+
+        <p class="hero-description">
+            Your style, your measurements, your individuality.
+            Discover the art of clothing made exclusively for you,
+            with thoughtful craftsmanship and timeless elegance.
+        </p>
+    </div>
+</header>
+
+<!-- INTRODUCTION -->
+
+<section class="introduction">
+    <p class="section-label">BEYOND READY TO WEAR</p>
+
+    <h2>Elegance, Tailored to You</h2>
+
+    <p>
+        At House of Shajarah, we believe the finest clothing begins
+        with understanding the individual. Our bespoke service brings
+        your vision to life through carefully considered designs,
+        personal measurements and beautiful craftsmanship.
+        From special occasions to everyday elegance, every piece
+        begins with your story.
+    </p>
+</section>
+
+<!-- PROCESS -->
+
+<section class="process">
+    <div class="process-heading">
+        <p class="section-label">YOUR JOURNEY WITH US</p>
+        <h2>The Bespoke Process</h2>
+    </div>
+
+    <div class="process-grid">
+        <div class="process-card">
+            <div class="process-number">01</div>
+            <h3>Share Your Vision</h3>
+            <p>Tell us about your desired outfit, preferred style and inspiration.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">02</div>
+            <h3>Personal Measurements</h3>
+            <p>Provide your measurements so we can understand your fitting requirements.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="process-number">03</div>
+            <h3>Made for You</h3>
+            <p>Our team will contact you to discuss the design, fabric, price and timeline.</p>
+        </div>
+    </div>
+</section>
+
+<!-- BESPOKE ENQUIRY FORM -->
+
+<section class="form-section" id="enquiry">
+
+    <div class="form-heading">
+        <p class="section-label">BEGIN YOUR BESPOKE JOURNEY</p>
+        <h2>Your Custom Order</h2>
+        <p>
+            Complete the details below and our team will contact you
+            to discuss your design and tailoring requirements.
+        </p>
+    </div>
+
+    <form class="bespoke-form" id="bespokeForm">
+
+        <h3 class="measurement-heading">Personal Details</h3>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" placeholder="Your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">WhatsApp Number *</label>
+                <input type="tel" id="phone" placeholder="Your phone number" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Your email address">
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Collection *</label>
+                <select id="gender" required>
+                    <option value="">Choose collection</option>
+                    <option>Men's Bespoke</option>
+                    <option>Women's Bespoke</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="outfit">Type of Outfit *</label>
+            <select id="outfit" required>
+                <option value="">Choose outfit type</option>
+                <option>Traditional Wear</option>
+                <option>Kaftan</option>
+                <option>Agbada</option>
+                <option>Native Two-Piece</option>
+                <option>Dress / Gown</option>
+                <option>Suit</option>
+                <option>Shirt and Trousers</option>
+                <option>Other Custom Design</option>
+            </select>
+        </div>
+
+        <h3 class="measurement-heading">Your Measurements</h3>
+
+        <p class="measurement-note">
+            Enter your measurements in centimetres (cm). If you do not
+            know a measurement, you may leave it blank. We can guide you
+            through the measuring process.
+        </p>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height" min="1" placeholder="e.g. 175">
+            </div>
+
+            <div class="form-group">
+                <label for="shoulder">Shoulder (cm)</label>
+                <input type="number" id="shoulder" min="1" placeholder="e.g. 45">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="chest">Chest / Bust (cm)</label>
+                <input type="number" id="chest" min="1" placeholder="Measurement">
+            </div>
+
+            <div class="form-group">
+                <label for="waist">Waist (cm)</label>
+                <input type="number" id="waist" min="1" placeholder="Measurement">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="hip">Hip (cm)</label>
+                <input type="number" id="hip" min="1" placeholder="Measurement">
+            </div>
+
+            <div class="form-group">
+                <label for="sleeve">Sleeve Length (cm)</label>
+                <input type="number" id="sleeve" min="1" placeholder="Measurement">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="topLength">Top / Dress Length (cm)</label>
+                <input type="number" id="topLength" min="1" placeholder="Measurement">
+            </div>
+
+            <div class="form-group">
+                <label for="trouserLength">Trouser Length (cm)</label>
+                <input type="number" id="trouserLength" min="1" placeholder="Measurement">
+            </div>
+        </div>
+
+        <h3 class="measurement-heading">Design Preferences</h3>
+
+        <div class="form-group">
+            <label for="fabric">Preferred Fabric / Colour</label>
+            <input type="text" id="fabric" placeholder="Tell us your preferred fabric or colour">
+        </div>
+
+        <div class="form-group">
+            <label for="description">Describe Your Desired Outfit *</label>
+            <textarea id="description" placeholder="Describe the outfit you have in mind, including style, occasion and any special details..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="date">When Do You Need Your Outfit?</label>
+            <input type="date" id="date">
+        </div>
+
+        <div class="form-group upload-box">
+            <label for="inspiration">Upload an Inspiration Picture (Optional)</label>
+            <p>Have a design reference? Select a picture from your device to help us understand your vision.</p>
+            <input type="file" id="inspiration" accept="image/*">
+        </div>
+
+        <button type="submit" class="submit-button">
+            SEND BESPOKE ENQUIRY →
+        </button>
+
+        <p class="form-note">
+            Your enquiry will open in WhatsApp so our team can discuss
+            your design, pricing and next steps with you.
+        </p>
+
+    </form>
+</section>
+
+<footer>
+    <div class="footer-logo">HOUSE OF SHAJARAH</div>
+    <p>BEAUTIFULLY MADE IN NIGERIA</p>
+    <p class="copyright">© 2026 House of Shajarah. All rights reserved.</p>
+</footer>
+
+<script>
+const form = document.getElementById("bespokeForm");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const getValue = id =>
+        document.getElementById(id).value.trim() || "Not provided";
+
+    const message = `
+HOUSE OF SHAJARAH — BESPOKE ENQUIRY
+
+PERSONAL DETAILS
+Name: ${getValue("fullName")}
+WhatsApp: ${getValue("phone")}
+Email: ${getValue("email")}
+Collection: ${getValue("gender")}
+
+OUTFIT DETAILS
+Outfit: ${getValue("outfit")}
+Fabric / Colour: ${getValue("fabric")}
+Required Date: ${getValue("date")}
+
+MEASUREMENTS (CM)
+Height: ${getValue("height")}
+Shoulder: ${getValue("shoulder")}
+Chest / Bust: ${getValue("chest")}
+Waist: ${getValue("waist")}
+Hip: ${getValue("hip")}
+Sleeve: ${getValue("sleeve")}
+Top / Dress Length: ${getValue("topLength")}
+Trouser Length: ${getValue("trouserLength")}
+
+DESIGN DESCRIPTION
+${getValue("description")}
+
+I would like to discuss my bespoke order.
+    `.trim();
+
+    const whatsappNumber = "2340000000000";
+
+    const whatsappUrl =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappUrl, "_blank");
+});
+</script>
+
+</body>
+</html>
